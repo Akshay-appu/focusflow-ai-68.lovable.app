@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 10%;
+    --foreground: 240 5% 96%;
+
+    --card: 240 5% 12%;
+    --card-foreground: 240 5% 96%;
+
+    --popover: 240 5% 12%;
+    --popover-foreground: 240 5% 96%;
+
+    --primary: 245 58% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 240 5% 90%;
+
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 38 92% 60%;
+    --accent-foreground: 240 6% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 4% 18%;
+    --input: 240 4% 18%;
+    --ring: 245 58% 55%;
+
+    --radius: 0.75rem;
+
+    /* Circadian state colors */
+    --focus: 245 58% 55%;
+    --energy: 38 92% 60%;
+    --recovery: 174 60% 50%;
+
+    /* Sidebar */
+    --sidebar-background: 240 6% 8%;
+    --sidebar-foreground: 240 5% 70%;
+    --sidebar-primary: 245 58% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 14%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 14%;
+    --sidebar-ring: 245 58% 55%;
+
+    /* Typography */
+    --font-display: 'Instrument Serif', serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-glow-focus: 0 0 20px hsl(245 58% 55% / 0.15);
+    --shadow-glow-energy: 0 0 20px hsl(38 92% 60% / 0.15);
+    --shadow-glow-recovery: 0 0 20px hsl(174 60% 50% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .neuro-card {
+    @apply bg-card/50 backdrop-blur-xl border border-border/50 rounded-2xl;
+  }
+  .neuro-card-focus {
+    box-shadow: var(--shadow-glow-focus);
+    @apply border-primary/30;
+  }
+  .neuro-card-energy {
+    box-shadow: var(--shadow-glow-energy);
+    @apply border-accent/30;
+  }
+  .neuro-card-recovery {
+    box-shadow: var(--shadow-glow-recovery);
+  }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+  }
+  .sidebar-item:hover {
+    @apply bg-sidebar-accent text-sidebar-accent-foreground;
+  }
+  .sidebar-item-active {
+    @apply bg-primary/10 text-primary;
+  }
+
+  /* Focus pulse animation for pomodoro */
+  @keyframes focus-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+  }
+  .focus-pulse-active {
+    animation: focus-pulse 1s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
